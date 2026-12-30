@@ -2,7 +2,7 @@
 
 > Fast, zero-dependency CLI for instant Git repository insights, contributor stats, churn hotspots, and Markdown/JSON reports.
 
-[![CI](https://github.com/YOUR_USERNAME/gitpulse/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_USERNAME/gitpulse/actions/workflows/ci.yml)
+[![CI](https://github.com/build123456767-creator/gitpulse/actions/workflows/ci.yml/badge.svg)](https://github.com/build123456767-creator/gitpulse/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen.svg)](https://nodejs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-success.svg)](#)
@@ -45,7 +45,7 @@ gitpulse  my-app (main)
 ### Clone & run locally
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/gitpulse.git
+git clone https://github.com/build123456767-creator/gitpulse.git
 cd gitpulse
 npm install
 npm run build
