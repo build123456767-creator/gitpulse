@@ -1,10 +1,44 @@
 import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
 import type { CommitRecord, FileChange } from "./types.js";
 
 const COMMIT_MARKER = "---GITPULSE_COMMIT---";
 
+let cachedGitBinary: string | null = null;
+
+function resolveGitBinary(): string {
+  if (cachedGitBinary) return cachedGitBinary;
+
+  if (process.platform === "win32") {
+    const candidates = [
+      process.env["LOCALAPPDATA"]
+        ? path.join(process.env["LOCALAPPDATA"], "Programs", "Git", "cmd", "git.exe")
+        : "",
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "C:\\Program Files (x86)\\Git\\cmd\\git.exe",
+    ].filter(Boolean);
+
+    try {
+      execFileSync("git", ["--version"], { stdio: "ignore" });
+      cachedGitBinary = "git";
+      return cachedGitBinary;
+    } catch {
+      for (const candidate of candidates) {
+        if (fs.existsSync(candidate)) {
+          cachedGitBinary = candidate;
+          return cachedGitBinary;
+        }
+      }
+    }
+  }
+
+  cachedGitBinary = "git";
+  return cachedGitBinary;
+}
+
 function runGit(args: string[], cwd: string): string {
-  return execFileSync("git", args, {
+  return execFileSync(resolveGitBinary(), args, {
     cwd,
     encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024,
