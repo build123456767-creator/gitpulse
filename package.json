@@ -1,0 +1,46 @@
+{
+  "name": "gitpulse-cli",
+  "version": "1.0.0",
+  "description": "Fast, zero-dependency CLI for instant Git repository insights, contributor stats, churn hotspots, and Markdown/JSON reports.",
+  "type": "module",
+  "bin": {
+    "gitpulse": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "git",
+    "cli",
+    "analytics",
+    "repository",
+    "contributors",
+    "hotspots",
+    "stats",
+    "zero-dependency",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
